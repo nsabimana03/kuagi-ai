@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KUAGI AI Accessibility Intelligence Assistant</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <button id="sidebarClose" class="sidebar-close" type="button" aria-label="Close menu">&times;</button>
+      <div class="brand">
+        <div class="brand-mark">K</div>
+        <div>
+          <div class="brand-title">KUAGI AI</div>
+          <div class="brand-sub">Accessibility Intelligence Assistant</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">AI Provider</div>
+        <select id="providerSelect" class="provider-select">
+          <option value="gemini">Gemini (cloud API)</option>
+          <option value="ollama">Ollama (local, no key)</option>
+        </select>
+        <div id="dataStatus" class="status-pill status-loading">Loading dataset…</div>
+        <div id="apiStatus" class="status-pill status-loading">Checking provider…</div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Suggested Questions</div>
+        <div id="suggestedQuestions" class="suggestions"></div>
+      </div>
+
+      <div class="sidebar-section legend-section">
+        <div class="sidebar-label">Gap Priority Legend</div>
+        <div class="legend-row"><span class="swatch critical"></span> Critical</div>
+        <div class="legend-row"><span class="swatch high"></span> High</div>
+        <div class="legend-row"><span class="swatch moderate"></span> Moderate</div>
+        <div class="legend-row"><span class="swatch low"></span> Low</div>
+      </div>
+
+      <div class="sidebar-footer">
+        Built for Map&lt;&gt;kathon 2026<br>
+        Data grounded in <span class="mono">kuagi_data.csv</span>
+      </div>
+    </aside>
+
+    <!-- Main chat -->
+    <main class="chat-main">
+      <header class="chat-header">
+        <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="chat-header-text">
+          <h1>KUAGI AI Accessibility Intelligence Assistant</h1>
+          <p>Ask about accessibility gaps across Kigali's districts and sectors — answers are grounded only in the loaded KUAGI dataset.</p>
+        </div>
+        <div id="miniStatus" class="mini-status" title="AI provider status"></div>
+      </header>
+
+      <div id="chatWindow" class="chat-window" aria-live="polite"></div>
+
+      <form id="chatForm" class="chat-input-row" autocomplete="off">
+        <input
+          id="chatInput"
+          type="text"
+          placeholder="e.g. whch secter hav higest accesbility problm"
+          aria-label="Ask KUAGI AI a question"
+        />
+        <button type="submit" id="sendBtn">Send</button>
+      </form>
+      <div class="chat-hint">Press Enter to send · Answers follow Finding / Evidence / Explanation / Recommendation</div>
+    </main>
+
+  </div>
+
+  <script src="config.js"></script>
+  <script src="data_dictionary.js"></script>
+  <script src="csv_reader.js"></script>
+  <script src="ai_engine.js"></script>
+  <script src="kuagi_context.js"></script>
+  <script src="gemini.js"></script>
+  <script src="ollama.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
